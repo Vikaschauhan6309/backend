@@ -13,7 +13,8 @@ mongoose.connect(process.env.MONGO)
 .then(()=>{
     console.log("DB connnected")
 
-    app.listen(8080,()=>{
-        console.log("server is running")
-    })
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
 })
